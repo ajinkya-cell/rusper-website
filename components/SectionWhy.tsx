@@ -1,21 +1,54 @@
 "use client";
 
 import React, { useRef } from "react";
-import { Check, X } from "lucide-react";
+import { Check } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const COMPARISONS = [
-  { feature: "Pricing Model", rusper: "100% Free (BYOK)", wispr: "$12 – $20 / mo", windows: "Bundled" },
-  { feature: "Cloud Latency", rusper: "< 300ms (Groq LPU)", wispr: "500ms – 800ms", windows: "1,500ms+" },
-  { feature: "RAM Footprint", rusper: "~25 MB (Rust Native)", wispr: "350+ MB (Electron)", windows: "OS Service" },
-  { feature: "Speech Model", rusper: "Whisper Large v3 Turbo", wispr: "Proprietary", windows: "MS SDK" },
-  { feature: "Direct HTTPS (Zero Telemetry)", rusper: true, wispr: false, windows: false },
-  { feature: "Spoken Prompt Expansion", rusper: true, wispr: false, windows: false },
-  { feature: "Active Window Focus Restore", rusper: true, wispr: false, windows: false },
+const FEATURES = [
+  {
+    feature: "Pricing Model",
+    rusper: "100% Free Forever (BYOK)",
+    details: "Bring your own API key with zero subscriptions, paywalls, or token markups.",
+  },
+  {
+    feature: "Cloud Latency",
+    rusper: "< 300ms End-to-End",
+    details: "Near-instant speech-to-text powered by Groq LPUs at ~216x real-time speed.",
+  },
+  {
+    feature: "System Footprint",
+    rusper: "~25 MB RAM",
+    details: "Native Rust and Tauri v2 desktop core with zero Electron overhead.",
+  },
+  {
+    feature: "Speech Recognition",
+    rusper: "Whisper Large v3 Turbo",
+    details: "State-of-the-art multilingual acoustic model for unmatched transcription accuracy.",
+  },
+  {
+    feature: "Privacy & Telemetry",
+    rusper: "Zero Telemetry (Direct HTTPS)",
+    details: "Encrypted HTTPS direct to your private Groq account with no intermediate logging servers.",
+  },
+  {
+    feature: "Voice Smart Editing",
+    rusper: "In-Place Text Transformation",
+    details: "Highlight text anywhere and speak to rewrite, condense, translate, or format.",
+  },
+  {
+    feature: "Window Integration",
+    rusper: "Active Focus Restore",
+    details: "Captures foreground HWND, restores focus, and injects text cleanly into the caret.",
+  },
+  {
+    feature: "Prompt Personas",
+    rusper: "Contextual LLM Formatting",
+    details: "Developer syntax, tone adjustment, email polish, and spoken prompt expansion.",
+  },
 ];
 
 export function SectionWhy() {
@@ -53,7 +86,7 @@ export function SectionWhy() {
             Why Rusper?
           </h2>
           <p className="text-sm sm:text-base text-zinc-300 font-light max-w-2xl leading-relaxed">
-            Commercial alternatives charge $20/month for basic wrappers, consume 350+ MB of RAM with Electron, and route your voice through third-party servers. Rusper gives you direct, uncompromised speed for free.
+            Engineered for speed, total privacy, and seamless desktop integration. Rusper gives you direct, uncompromised voice dictation with zero monthly fees and zero bloat.
           </p>
         </div>
 
@@ -64,8 +97,8 @@ export function SectionWhy() {
               <table className="w-full text-left border-collapse text-xs font-mono">
                 <thead>
                   <tr className="border-b border-white/[0.06] bg-black/40">
-                    <th className="p-4 text-zinc-400 font-medium">Metric / Feature</th>
-                    <th className="p-4 bg-[#FE551E]/[0.10] border-x border-[#FE551E]/30 text-white font-bold">
+                    <th className="p-4 text-zinc-400 font-medium sm:w-1/4">Feature / Capability</th>
+                    <th className="p-4 bg-[#FE551E]/[0.10] border-x border-[#FE551E]/30 text-white font-bold sm:w-1/3">
                       <div className="flex items-center gap-2">
                         <span className="text-[#FE551E]">🎙️ Rusper</span>
                         <span className="text-[10px] text-white skeuo-button-raised px-2 py-0.5 rounded font-bold">
@@ -73,43 +106,27 @@ export function SectionWhy() {
                         </span>
                       </div>
                     </th>
-                    <th className="p-4 text-zinc-400 font-medium">Wispr Flow</th>
-                    <th className="p-4 text-zinc-400 font-medium">Windows Voice</th>
+                    <th className="p-4 text-zinc-400 font-medium">Architecture &amp; Details</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.04]">
-                  {COMPARISONS.map((row, idx) => (
+                  {FEATURES.map((row, idx) => (
                     <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="p-4 text-zinc-300">{row.feature}</td>
+                      <td className="p-4 text-zinc-200 font-medium whitespace-nowrap">
+                        {row.feature}
+                      </td>
                       
                       {/* Rusper */}
                       <td className="p-4 bg-[#FE551E]/[0.05] border-x border-[#FE551E]/20 text-white font-medium">
-                        {typeof row.rusper === "boolean" ? (
-                          <div className="flex items-center gap-1.5 text-[#FE551E]">
-                            <Check className="w-4 h-4 stroke-[2.5]" />
-                            <span className="text-[11px] font-semibold">Included</span>
-                          </div>
-                        ) : (
+                        <div className="flex items-center gap-2">
+                          <Check className="w-4 h-4 text-[#FE551E] stroke-[2.5] shrink-0" />
                           <span className="text-[#FF6E3A] font-semibold">{row.rusper}</span>
-                        )}
+                        </div>
                       </td>
 
-                      {/* Wispr */}
-                      <td className="p-4 text-zinc-400">
-                        {typeof row.wispr === "boolean" ? (
-                          row.wispr ? <Check className="w-3.5 h-3.5 text-zinc-300" /> : <X className="w-3.5 h-3.5 text-zinc-600" />
-                        ) : (
-                          <span>{row.wispr}</span>
-                        )}
-                      </td>
-
-                      {/* Windows */}
-                      <td className="p-4 text-zinc-400">
-                        {typeof row.windows === "boolean" ? (
-                          row.windows ? <Check className="w-3.5 h-3.5 text-zinc-300" /> : <X className="w-3.5 h-3.5 text-zinc-600" />
-                        ) : (
-                          <span>{row.windows}</span>
-                        )}
+                      {/* Details */}
+                      <td className="p-4 text-zinc-400 font-light leading-relaxed">
+                        {row.details}
                       </td>
                     </tr>
                   ))}
