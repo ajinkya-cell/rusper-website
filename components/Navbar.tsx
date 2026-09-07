@@ -56,10 +56,16 @@ export function Navbar() {
             FAQs
           </Link>
           <Link
+            href="/read"
+            className="hover:text-white transition-colors duration-150 py-1 hover:text-[#FE551E]"
+          >
+            Read
+          </Link>
+          <Link
             href="/report"
             className="hover:text-white transition-colors duration-150 py-1 hover:text-[#FE551E]"
           >
-            Report Bug
+            Report
           </Link>
         </nav>
 
@@ -126,6 +132,13 @@ export function Navbar() {
             className="px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5"
           >
             FAQs
+          </Link>
+          <Link
+            href="/read"
+            onClick={() => setMobileMenuOpen(false)}
+            className="px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5"
+          >
+            Read
           </Link>
           <Link
             href="/report"

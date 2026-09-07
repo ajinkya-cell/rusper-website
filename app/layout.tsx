@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Barriecito } from "next/font/google";
+import { Inter, Barriecito, Lacquer } from "next/font/google";
 import "./globals.css";
+
+const lacquer = Lacquer({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-lacquer",
+  display: "swap",
+});
 
 const barriecito = Barriecito({
   subsets: ["latin"],
@@ -57,7 +64,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${barriecito.variable} dark`}
+      className={`${inter.variable} ${barriecito.variable} ${lacquer.variable} dark`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />

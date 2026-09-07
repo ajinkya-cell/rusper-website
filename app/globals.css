@@ -6,6 +6,7 @@
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
   --font-barriecito: var(--font-barriecito), "Barriecito", cursive, sans-serif;
+  --font-lacquer: var(--font-lacquer), "Lacquer", cursive, sans-serif;
   
   --color-canvas: #000000;
   --color-canvas-subtle: #050505;
@@ -55,6 +56,13 @@ body {
 /* Barriecito Display Utility */
 .font-barriecito {
   font-family: var(--font-barriecito), "Barriecito", cursive, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lacquer Display Utility */
+.font-lacquer {
+  font-family: var(--font-lacquer), "Lacquer", cursive, sans-serif !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

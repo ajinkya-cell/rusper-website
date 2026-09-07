@@ -16,12 +16,15 @@ export function Hero() {
     () => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      tl.from(logoRef.current, {
-        opacity: 0,
-        scale: 0.9,
-        y: 20,
-        duration: 0.9,
-      })
+      tl.from(
+        logoRef.current,
+        {
+          opacity: 0,
+          scale: 0.9,
+          y: 20,
+          duration: 0.9,
+        }
+      )
         .from(
           ".hero-title-serif",
           {
@@ -65,17 +68,32 @@ export function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[80vh] sm:min-h-[85vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-10 pb-0 overflow-hidden"
+      className="relative min-h-[85vh] sm:min-h-[90vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-10 pb-0 overflow-hidden isolate"
     >
+      {/* Hero Pixel Background Landscape */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
+        <Image
+          src="/pixel.png"
+          alt="Rusper Dusk Pixel Horizon"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-bottom"
+          
+        />
+        {/* Subtle bottom edge gradient blend into the following section */}
+        <div className="absolute inset-x-0 bottom-0 h-24 sm:h-32 bg-gradient-to-t from-black via-black/50 to-transparent" />
+      </div>
+
       {/* Subtle Ambient Radial Lighting Halo */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[750px] h-[400px] sm:h-[500px] ambient-glow-rusper-hero opacity-35 pointer-events-none" />
+     
 
       <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
         
         {/* Prominent Rusper Emblem */}
         <div
           ref={logoRef}
-          className="relative mb-6 sm:mb-8 flex items-center justify-center cursor-pointer group"
+          className="relative  flex items-center justify-center cursor-pointer group"
         >
           <div className="absolute -inset-6 rounded-full bg-[#FE551E]/20 blur-3xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
           
@@ -92,13 +110,20 @@ export function Hero() {
         </div>
 
         {/* Downwards "Rusper" Serif Display Typography */}
-        <h1 className="hero-title-serif font-serif italic text-6xl sm:text-8xl md:text-5xl tracking-tight text-white mb-4 drop-shadow-sm font-normal select-none">
+        <h1 className="hero-title-serif font-serif italic text-5xl -translate-y-6 tracking-tight text-white mb-19 drop-shadow-sm font-normal select-none">
           Rusper
         </h1>
 
         {/* Minimal Subtitle */}
-        <p className="hero-tagline text-base sm:text-lg text-zinc-300 font-light max-w-xl leading-relaxed mb-8 select-none">
-          Rusper is a free, privacy-first Windows voice dictation app that turns your speech into polished text across any application with very low latency using your own Groq API key.
+        <p className="hero-tagline font-lacquer text-lg sm:text-xl md:text-2xl text-zinc-300/80 tracking-wide max-w-xl leading-relaxed mb-8 select-none">
+          It&apos;s easier to{" "}
+          <span className="text-[#FE551E] text-[1.12em] inline-block">
+            speak
+          </span>{" "}
+          than{" "}
+          <span className="text-zinc-100 text-[1.06em] inline-block">
+            type
+          </span>
         </p>
 
         {/* Action CTAs: Raised Tactile Download Button & Sunken Socket Keycap */}

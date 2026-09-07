@@ -49,6 +49,9 @@ export function Footer() {
               <Link href="/faqs" className="hover:text-[#FE551E] transition-colors py-1">
                 FAQs
               </Link>
+              <Link href="/read" className="hover:text-[#FE551E] transition-colors py-1">
+                Read
+              </Link>
               <Link href="/report" className="hover:text-[#FE551E] transition-colors py-1">
                 Report Bug
               </Link>
