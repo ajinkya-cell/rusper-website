@@ -68,7 +68,7 @@ export function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[85vh] sm:min-h-[90vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-10 pb-0 overflow-hidden isolate"
+      className="relative min-h-screen -mt-[68px] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-24 sm:pt-28 pb-0 overflow-hidden isolate"
     >
       {/* Hero Pixel Background Landscape */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
@@ -79,7 +79,6 @@ export function Hero() {
           priority
           sizes="100vw"
           className="object-cover object-bottom"
-          
         />
         {/* Subtle bottom edge gradient blend into the following section */}
         <div className="absolute inset-x-0 bottom-0 h-24 sm:h-32 bg-gradient-to-t from-black via-black/50 to-transparent" />
