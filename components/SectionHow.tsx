@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
+import { ExternalLink } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -29,8 +30,11 @@ const PHASES = [
   },
 ];
 
+const DEMO_YOUTUBE_ID = "JMUou0KCJAM";
+
 export function SectionHow() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -47,6 +51,20 @@ export function SectionHow() {
         ease: "power2.out",
       });
 
+      // Video showcase entrance trigger
+      gsap.from(".how-video-showcase", {
+        scrollTrigger: {
+          trigger: ".how-video-showcase",
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        },
+        opacity: 0,
+        y: 30,
+        scale: 0.98,
+        duration: 0.7,
+        ease: "power3.out",
+      });
+
       // Subtle ambient hover float for waveform pill
       gsap.to(".waveform-pill-glow", {
         y: -3,
@@ -55,6 +73,18 @@ export function SectionHow() {
         yoyo: true,
         ease: "sine.inOut",
       });
+
+      // Soft breathing glow behind video monitor
+      if (glowRef.current) {
+        gsap.to(glowRef.current, {
+          opacity: 0.8,
+          scale: 1.05,
+          duration: 3.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+      }
     },
     { scope: containerRef }
   );
@@ -186,6 +216,71 @@ export function SectionHow() {
           </div>
         </div>
 
+        {/* ==========================================================================
+            DEMONSTRATION VIDEO STUDIO DECK (Skeuomorphic Hardware Enclosure)
+            ========================================================================== */}
+        <div className="how-video-showcase mt-14 sm:mt-20 relative">
+          
+          {/* Ambient Radial Backlight Glow */}
+          <div
+            ref={glowRef}
+            className="absolute -inset-6 sm:-inset-10 bg-[#FE551E]/15 blur-3xl rounded-3xl -z-10 pointer-events-none opacity-50"
+          />
+
+          {/* Section Subtitle */}
+          <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-barriecito text-white tracking-normal">
+                See Rusper in action
+              </h3>
+            </div>
+            <p className="text-xs sm:text-sm font-mono text-zinc-400 max-w-md">
+              Watch real-time voice dictation, smart contextual prompt expansion, and instant in-place code editing.
+            </p>
+          </div>
+
+          {/* 3D Machined Console Chassis */}
+          <div className="skeuo-bevel-card p-3.5 sm:p-6 relative overflow-hidden">
+            
+            {/* Top Hardware Header Bar */}
+            <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/[0.08] text-xs font-mono">
+              
+              {/* Left: Quick demo label */}
+              <div className="px-2.5 py-1 rounded-md skeuo-sub-well">
+                <span className="text-[11px] font-bold text-zinc-300 tracking-wide">
+                  Quick demo
+                </span>
+              </div>
+
+              {/* Right: Direct YouTube Link */}
+              <a
+                href={`https://www.youtube.com/watch?v=${DEMO_YOUTUBE_ID}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg skeuo-keycap text-zinc-300 hover:text-white transition-colors text-[11px] hover:border-white/30"
+                aria-label="Open on YouTube"
+              >
+                <span>Watch on YouTube</span>
+                <ExternalLink className="w-3 h-3 text-[#FE551E]" />
+              </a>
+
+            </div>
+
+            {/* Recessed Video Display Monitor Socket */}
+            <div className="relative aspect-video w-full rounded-xl overflow-hidden skeuo-inner-socket border border-white/[0.08] shadow-2xl bg-black">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${DEMO_YOUTUBE_ID}?rel=0&modestbranding=1`}
+                title="Rusper AI Voice Dictation Demonstration"
+                className="w-full h-full border-0 absolute inset-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+
+          </div>
+
+        </div>
+
       </div>
 
       {/* Subtle 5XL Divider Line at the end of section */}
@@ -193,3 +288,5 @@ export function SectionHow() {
     </section>
   );
 }
+
+
