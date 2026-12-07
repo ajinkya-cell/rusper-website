@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import {
-  CheckCircle2,
   AlertCircle,
   Copy,
   Check,
@@ -29,6 +28,29 @@ const SEVERITY_LEVELS = [
   { id: "high", label: "High", desc: "Feature broken" },
   { id: "critical", label: "Critical", desc: "App crash / Unusable" },
 ];
+
+function Label({ children, req }: { children: React.ReactNode; req?: boolean }) {
+  return (
+    <span className="block text-[14px] font-extrabold text-ink-2 mb-2 px-1">
+      {children} {req && <span className="text-rec">*</span>}
+    </span>
+  );
+}
+
+function Group({ n, title, sub, children }: { n: number; title: string; sub?: string; children: React.ReactNode }) {
+  return (
+    <section className="rounded-[34px] bg-panel p-4 sm:p-6 anim-rise" style={{ animationDelay: `${n * 0.04}s` }}>
+      <div className="flex items-center gap-3 mb-5">
+        <span className="w-10 h-10 rounded-full bg-card grid place-items-center text-[15px] font-black text-rec">{n}</span>
+        <div>
+          <h2 className="text-[22px] font-black tracking-[-.02em] leading-tight">{title}</h2>
+          {sub && <p className="text-[13px] font-extrabold text-muted">{sub}</p>}
+        </div>
+      </div>
+      <div className="space-y-5">{children}</div>
+    </section>
+  );
+}
 
 export default function ReportPage() {
   const [formData, setFormData] = useState({
@@ -59,7 +81,7 @@ export default function ReportPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.title.trim() || !formData.stepsToReproduce.trim()) {
-      setError("Please fill in the required fields (Issue Title and Steps to Reproduce).");
+      setError("Almost there — add a short title and the steps, then send.");
       return;
     }
 
@@ -119,344 +141,183 @@ export default function ReportPage() {
     });
   };
 
+  const set = (k: keyof typeof formData) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => setFormData({ ...formData, [k]: e.target.value });
+
   return (
-    <div className="relative min-h-screen bg-[#000000] text-[#f3f4f8] selection:bg-[#FE551E]/30 selection:text-white flex flex-col justify-between">
-      
-      {/* Top Navbar */}
+    <div className="relative min-h-screen flex flex-col">
       <Navbar />
 
-      {/* Main Canvas */}
-      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-24 text-left">
-        
-        {/* Clean Header */}
-        <div className="mb-10 sm:mb-12">
-          <h1 className="text-3xl sm:text-5xl font-barriecito text-white tracking-normal">
-            Submit a Bug Report / Feedback
-          </h1>
+      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-20 text-left">
+        <div className="mb-8 px-1 anim-rise">
+          <span className="kicker text-rec">Report</span>
+          <h1 className="mt-2 text-[40px] sm:text-[56px] font-black tracking-[-.04em] leading-[1]">Something broke? Tell me.</h1>
+          <p className="mt-3 text-[17px] text-ink-2">Bugs, weird moments, wild feature ideas — all welcome. Takes two minutes.</p>
         </div>
 
-        {/* Success Confirmation View */}
         {successData ? (
-          <div className="p-6 sm:p-10 rounded-2xl bg-white/[0.02] border border-white/[0.08] text-center space-y-6 animate-in fade-in zoom-in-95 duration-200">
-            <div className="w-14 h-14 rounded-full bg-[#FE551E]/10 border border-[#FE551E]/30 flex items-center justify-center mx-auto text-[#FE551E]">
-              <CheckCircle2 className="w-7 h-7" />
+          <div className="anim-sheet rounded-[34px] bg-panel p-6 sm:p-10 text-center">
+            <div className="w-24 h-24 rounded-full bg-rec mx-auto grid place-items-center" style={{ animation: "check-pop .6s var(--spring)", boxShadow: "0 12px 30px -10px var(--rec)" }}>
+              <svg width="44" height="44" viewBox="0 0 14 14" fill="none" aria-hidden>
+                <path d="M2.5 7.4 5.6 10.3 11.5 3.8" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1" style={{ animation: "draw .5s var(--ease) .25s both" }} />
+              </svg>
             </div>
+            <h2 className="mt-6 text-[32px] font-black tracking-[-.03em]">Got it. Thank you!</h2>
+            <p className="mt-2 text-[16px] text-ink-2 max-w-md mx-auto">{successData.message}</p>
 
-            <div className="space-y-1.5 max-w-md mx-auto">
-              <h2 className="text-xl font-mono font-semibold text-white">
-                Report Submitted Successfully
-              </h2>
-              <p className="text-xs font-mono text-zinc-400 font-light">
-                {successData.message}
-              </p>
-            </div>
-
-            {/* Reference ID Chip */}
-            <div className="max-w-md mx-auto p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between gap-3">
-              <div className="text-left font-mono">
-                <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Ticket Reference ID</div>
-                <div className="text-sm font-bold text-[#FE551E] tracking-wider">
-                  {successData.referenceId}
-                </div>
+            <div className="mt-6 max-w-sm mx-auto rounded-full bg-card p-2 pl-5 flex items-center justify-between gap-3">
+              <div className="text-left">
+                <div className="kicker text-muted text-[10px]">Ticket</div>
+                <div className="text-[16px] font-black text-rec tracking-wide">{successData.referenceId}</div>
               </div>
-              <button
-                onClick={copyRefId}
-                className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? "Copied" : "Copy ID"}</span>
+              <button onClick={copyRefId} className="press h-11 px-4 rounded-full bg-panel text-[14px] font-extrabold inline-flex items-center gap-1.5">
+                {copied ? <Check className="w-4 h-4 text-synced" strokeWidth={3} /> : <Copy className="w-4 h-4" strokeWidth={2.6} />}
+                {copied ? "Copied" : "Copy"}
               </button>
             </div>
 
             {successData.mock && (
-              <div className="max-w-md mx-auto p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-left text-xs font-mono text-amber-300 space-y-1">
-                <div className="font-semibold flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Neon Database Setup:</span>
+              <div className="mt-4 max-w-sm mx-auto rounded-[18px] bg-rec-soft text-rec p-3.5 text-left text-[13px] font-extrabold">
+                <div className="flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4" strokeWidth={2.6} /> Not saved yet
                 </div>
-                <p className="text-[11px] text-zinc-400 font-light">
-                  Add your Neon connection string as <code className="text-amber-200">DATABASE_URL</code> in <code className="text-amber-200">.env.local</code> to persist queries automatically.
+                <p className="mt-1 opacity-80">
+                  Add your Neon connection string as <code className="font-mono">DATABASE_URL</code> in <code className="font-mono">.env.local</code> to keep reports.
                 </p>
               </div>
             )}
 
-            <div className="pt-2 flex justify-center">
-              <button
-                onClick={resetForm}
-                className="px-6 py-2.5 rounded-lg text-xs font-mono font-medium text-white bg-[#FE551E] hover:bg-[#FF6E3A] transition-all"
-              >
-                Submit Another Report
-              </button>
-            </div>
+            <button onClick={resetForm} className="btn-secondary mt-7">
+              Send another
+            </button>
           </div>
         ) : (
-          /* Clean Modern Form */
-          <form onSubmit={handleSubmit} className="space-y-10 font-sans text-sm">
-            
-            {/* Error Message */}
+          <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 flex items-start gap-3">
-                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                <div className="text-xs leading-relaxed">{error}</div>
+              <div key={error} className="anim-drop rounded-[22px] bg-rec-soft text-rec p-4 flex items-start gap-3 font-extrabold text-[15px]" role="alert">
+                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" strokeWidth={2.6} />
+                {error}
               </div>
             )}
 
-            {/* SECTION 1: Issue Classification */}
-            <div className="space-y-5">
-              <h2 className="text-sm font-mono font-semibold uppercase tracking-wider text-zinc-200 border-b border-white/[0.1] pb-2">
-                1. Issue Summary &amp; Category
-              </h2>
+            <Group n={1} title="What happened?">
+              <label className="block">
+                <Label req>Short title</Label>
+                <input type="text" required value={formData.title} onChange={set("title")} placeholder="e.g. Text lands in the wrong place in VS Code terminal" className="field" />
+              </label>
 
-              {/* Title Input */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-mono text-zinc-300 font-medium">
-                  Issue Title <span className="text-[#FE551E]">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  placeholder="e.g. Caret focus lost when pasting into VS Code Terminal"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white placeholder-zinc-500 focus:border-[#FE551E] focus:bg-white/[0.05] focus:outline-none transition-all text-sm"
-                />
-              </div>
-
-              {/* Category Pills */}
-              <div className="space-y-2">
-                <label className="block text-xs font-mono text-zinc-300 font-medium">
-                  Category <span className="text-[#FE551E]">*</span>
-                </label>
+              <div>
+                <Label req>Where does it hurt?</Label>
                 <div className="flex flex-wrap gap-2">
-                  {CATEGORIES.map((cat) => {
-                    const isSelected = formData.category === cat.id;
-                    return (
-                      <button
-                        type="button"
-                        key={cat.id}
-                        onClick={() => setFormData({ ...formData, category: cat.id })}
-                        className={`px-3 py-2 rounded-lg text-xs font-mono transition-all border flex items-center gap-1.5 ${
-                          isSelected
-                            ? "bg-[#FE551E] border-[#FE551E] text-white font-semibold shadow-sm"
-                            : "bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:text-white hover:border-white/20"
-                        }`}
-                      >
-                        <span>{cat.icon}</span>
-                        <span>{cat.label}</span>
-                      </button>
-                    );
-                  })}
+                  {CATEGORIES.map((cat) => (
+                    <button type="button" key={cat.id} aria-pressed={formData.category === cat.id} onClick={() => setFormData({ ...formData, category: cat.id })} className="chip">
+                      <span>{cat.icon}</span>
+                      {cat.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* Severity Selector */}
-              <div className="space-y-2 pt-1">
-                <label className="block text-xs font-mono text-zinc-300 font-medium">Severity</label>
+              <div>
+                <Label>How bad?</Label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {SEVERITY_LEVELS.map((sev) => {
-                    const isSelected = formData.severity === sev.id;
+                  {SEVERITY_LEVELS.map((sev, i) => {
+                    const on = formData.severity === sev.id;
                     return (
                       <button
                         type="button"
                         key={sev.id}
+                        aria-pressed={on}
                         onClick={() => setFormData({ ...formData, severity: sev.id })}
-                        className={`p-2.5 rounded-lg text-left transition-all border ${
-                          isSelected
-                            ? "border-[#FE551E] bg-[#FE551E]/10 text-white font-medium"
-                            : "bg-white/[0.02] border-white/[0.08] text-zinc-400 hover:text-zinc-200"
-                        }`}
+                        className={`press text-left rounded-[22px] p-3.5 ${on ? "bg-ink text-bg" : "bg-card text-ink"}`}
                       >
-                        <div className="text-xs font-mono font-semibold">{sev.label}</div>
-                        <div className="text-[10px] text-zinc-500 truncate mt-0.5">{sev.desc}</div>
+                        <div className="flex gap-1 mb-2">
+                          {[0, 1, 2, 3].map((b) => (
+                            <span key={b} className={`h-1.5 flex-1 rounded-full ${b <= i ? (on ? "bg-rec" : "bg-ink-2") : on ? "bg-bg/25" : "bg-line"}`} />
+                          ))}
+                        </div>
+                        <div className="text-[15px] font-black">{sev.label}</div>
+                        <div className={`text-[12px] font-extrabold truncate ${on ? "opacity-70" : "text-muted"}`}>{sev.desc}</div>
                       </button>
                     );
                   })}
                 </div>
               </div>
-            </div>
+            </Group>
 
-            {/* SECTION 2: Environment Details */}
-            <div className="space-y-5 pt-2">
-              <h2 className="text-sm font-mono font-semibold uppercase tracking-wider text-zinc-200 border-b border-white/[0.1] pb-2">
-                2. Environment &amp; Target Application
-              </h2>
-
+            <Group n={2} title="Your setup">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Windows Version */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-zinc-300 font-medium">Windows Version</label>
-                  <select
-                    value={formData.osVersion}
-                    onChange={(e) => setFormData({ ...formData, osVersion: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white focus:border-[#FE551E] focus:outline-none transition-all text-sm font-mono"
-                  >
-                    <option value="Windows 11 24H2" className="bg-[#121212]">Windows 11 (24H2)</option>
-                    <option value="Windows 11 23H2" className="bg-[#121212]">Windows 11 (23H2)</option>
-                    <option value="Windows 11 Earlier" className="bg-[#121212]">Windows 11 (Earlier)</option>
-                    <option value="Windows 10 22H2" className="bg-[#121212]">Windows 10 (22H2)</option>
-                    <option value="Windows 10 Earlier" className="bg-[#121212]">Windows 10 (Earlier)</option>
-                    <option value="Other / Windows Server" className="bg-[#121212]">Other / Windows Server</option>
+                <label className="block">
+                  <Label>Windows version</Label>
+                  <select value={formData.osVersion} onChange={set("osVersion")} className="field appearance-none cursor-pointer">
+                    <option value="Windows 11 24H2">Windows 11 (24H2)</option>
+                    <option value="Windows 11 23H2">Windows 11 (23H2)</option>
+                    <option value="Windows 11 Earlier">Windows 11 (earlier)</option>
+                    <option value="Windows 10 22H2">Windows 10 (22H2)</option>
+                    <option value="Windows 10 Earlier">Windows 10 (earlier)</option>
+                    <option value="Other / Windows Server">Other / Windows Server</option>
                   </select>
-                </div>
-
-                {/* Rusper Version */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-zinc-300 font-medium">Rusper App Version</label>
-                  <input
-                    type="text"
-                    value={formData.rusperVersion}
-                    onChange={(e) => setFormData({ ...formData, rusperVersion: e.target.value })}
-                    placeholder="v0.1.0"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white placeholder-zinc-500 focus:border-[#FE551E] focus:bg-white/[0.05] focus:outline-none transition-all text-sm font-mono"
-                  />
-                </div>
-
-                {/* Target App Affected */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-zinc-300 font-medium">Target App Affected</label>
-                  <input
-                    type="text"
-                    value={formData.targetApp}
-                    onChange={(e) => setFormData({ ...formData, targetApp: e.target.value })}
-                    placeholder="e.g. VS Code, Chrome, Slack, Obsidian"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white placeholder-zinc-500 focus:border-[#FE551E] focus:bg-white/[0.05] focus:outline-none transition-all text-sm font-mono"
-                  />
-                </div>
-
-                {/* Reporter Contact */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-zinc-300 font-medium">
-                    Email or GitHub <span className="text-zinc-500 font-normal">(Optional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.contact}
-                    onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                    placeholder="you@example.com or @username"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white placeholder-zinc-500 focus:border-[#FE551E] focus:bg-white/[0.05] focus:outline-none transition-all text-sm font-mono"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* SECTION 3: Steps & Behavior */}
-            <div className="space-y-5 pt-2">
-              <h2 className="text-sm font-mono font-semibold uppercase tracking-wider text-zinc-200 border-b border-white/[0.1] pb-2">
-                3. Reproduction &amp; Behavior
-              </h2>
-
-              {/* Steps to Reproduce */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-mono text-zinc-300 font-medium">
-                  Steps to Reproduce <span className="text-[#FE551E]">*</span>
                 </label>
-                <textarea
-                  rows={4}
-                  required
-                  value={formData.stepsToReproduce}
-                  onChange={(e) => setFormData({ ...formData, stepsToReproduce: e.target.value })}
-                  placeholder="1. Open VS Code as Administrator&#10;2. Press ScrollLock and speak&#10;3. Observe where cursor text is placed"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white placeholder-zinc-500 focus:border-[#FE551E] focus:bg-white/[0.05] focus:outline-none transition-all text-sm leading-relaxed"
-                />
+                <label className="block">
+                  <Label>Rusper version</Label>
+                  <input type="text" value={formData.rusperVersion} onChange={set("rusperVersion")} placeholder="v0.1.0" className="field" />
+                </label>
+                <label className="block">
+                  <Label>Which app were you typing into?</Label>
+                  <input type="text" value={formData.targetApp} onChange={set("targetApp")} placeholder="VS Code, Chrome, Slack…" className="field" />
+                </label>
+                <label className="block">
+                  <Label>Email or GitHub (optional)</Label>
+                  <input type="text" value={formData.contact} onChange={set("contact")} placeholder="So I can say thanks" className="field" />
+                </label>
               </div>
+            </Group>
 
+            <Group n={3} title="Walk me through it">
+              <label className="block">
+                <Label req>Steps to make it happen</Label>
+                <textarea rows={4} required value={formData.stepsToReproduce} onChange={set("stepsToReproduce")} placeholder={"1. Open VS Code as admin\n2. Press Insert and talk\n3. Text shows up somewhere odd"} className="field resize-y leading-[1.45]" />
+              </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Expected Behavior */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-zinc-300 font-medium">Expected Behavior</label>
-                  <textarea
-                    rows={3}
-                    value={formData.expectedBehavior}
-                    onChange={(e) => setFormData({ ...formData, expectedBehavior: e.target.value })}
-                    placeholder="What should have happened..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white placeholder-zinc-500 focus:border-[#FE551E] focus:bg-white/[0.05] focus:outline-none transition-all text-sm leading-relaxed"
-                  />
-                </div>
-
-                {/* Actual Behavior */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-zinc-300 font-medium">Actual Behavior</label>
-                  <textarea
-                    rows={3}
-                    value={formData.actualBehavior}
-                    onChange={(e) => setFormData({ ...formData, actualBehavior: e.target.value })}
-                    placeholder="What actually happened..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white placeholder-zinc-500 focus:border-[#FE551E] focus:bg-white/[0.05] focus:outline-none transition-all text-sm leading-relaxed"
-                  />
-                </div>
+                <label className="block">
+                  <Label>What you expected</Label>
+                  <textarea rows={3} value={formData.expectedBehavior} onChange={set("expectedBehavior")} placeholder="What should've happened…" className="field resize-y leading-[1.45]" />
+                </label>
+                <label className="block">
+                  <Label>What actually happened</Label>
+                  <textarea rows={3} value={formData.actualBehavior} onChange={set("actualBehavior")} placeholder="What it did instead…" className="field resize-y leading-[1.45]" />
+                </label>
               </div>
-            </div>
+            </Group>
 
-            {/* SECTION 4: Anything else you think I should know? */}
-            <div className="space-y-3 pt-2">
-              <h2 className="text-sm font-mono font-semibold uppercase tracking-wider text-zinc-200 border-b border-white/[0.1] pb-2">
-                4. Anything else you think I should know?
-              </h2>
+            <Group n={4} title="Anything else?" sub="Hardware, use case, wild ideas. All good.">
+              <textarea rows={3} value={formData.additionalNotes} onChange={set("additionalNotes")} placeholder="Type it. You do you." className="field resize-y leading-[1.45]" aria-label="Anything else" />
+              <label className="block">
+                <Label>Logs (optional)</Label>
+                <textarea rows={3} value={formData.logs} onChange={set("logs")} placeholder="Paste error messages or Groq status codes…" className="field resize-y font-mono !text-[13px] leading-[1.5]" />
+              </label>
+            </Group>
 
-              <div className="space-y-1.5">
-                <textarea
-                  rows={3}
-                  value={formData.additionalNotes}
-                  onChange={(e) => setFormData({ ...formData, additionalNotes: e.target.value })}
-                  placeholder="Share any extra context, hardware setup, specific use-case notes, or feature thoughts..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white placeholder-zinc-500 focus:border-[#FE551E] focus:bg-white/[0.05] focus:outline-none transition-all text-sm leading-relaxed"
-                />
-              </div>
-            </div>
-
-            {/* SECTION 5: Optional Diagnostic Logs */}
-            <div className="space-y-3 pt-2">
-              <h2 className="text-sm font-mono font-semibold uppercase tracking-wider text-zinc-200 border-b border-white/[0.1] pb-2">
-                5. Diagnostic Logs <span className="text-zinc-500 font-normal text-xs lowercase">(optional)</span>
-              </h2>
-
-              <div className="space-y-1.5">
-                <textarea
-                  rows={3}
-                  value={formData.logs}
-                  onChange={(e) => setFormData({ ...formData, logs: e.target.value })}
-                  placeholder="Paste any relevant console error messages, stack traces, or Groq API status codes..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white font-mono text-xs placeholder-zinc-600 focus:border-[#FE551E] focus:bg-white/[0.05] focus:outline-none transition-all leading-relaxed"
-                />
-              </div>
-            </div>
-
-            {/* Submit Action */}
-            <div className="pt-4 flex items-center justify-between gap-4 border-t border-white/[0.1]">
-              <p className="text-xs text-zinc-500 font-mono">
-                No voice audio is recorded or stored.
-              </p>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-lg text-xs font-mono font-semibold text-white bg-[#FE551E] hover:bg-[#FF6E3A] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md"
-              >
+            <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 pt-2 px-1">
+              <p className="text-[14px] font-extrabold text-muted">No voice audio is recorded or stored.</p>
+              <button type="submit" disabled={loading} className="btn-primary w-full sm:w-auto disabled:opacity-60 disabled:pointer-events-none">
                 {loading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Submitting...</span>
+                    <Loader2 className="w-5 h-5 anim-spin" strokeWidth={3} /> Sending…
                   </>
                 ) : (
                   <>
-                    <Send className="w-3.5 h-3.5" />
-                    <span>Submit Report</span>
+                    <Send className="w-5 h-5" strokeWidth={2.6} /> Send report
                   </>
                 )}
               </button>
             </div>
-
           </form>
         )}
-
-        {/* Subtle 5XL Divider Line */}
-        <div className="w-full max-w-5xl mx-auto border-t border-white/[0.08] mt-16 sm:mt-24" />
-
       </main>
 
-      {/* Footer */}
       <Footer />
-
     </div>
   );
 }

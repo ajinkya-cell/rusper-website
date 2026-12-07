@@ -1,145 +1,158 @@
 "use client";
 
-import React, { useRef } from "react";
-import { Check } from "lucide-react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useEffect, useState } from "react";
+import { Reveal, SectionHead, Tick, ProgressRing } from "@/components/ui";
+import { useToast } from "@/components/Providers";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+type Rival = "wispr" | "windows";
 
-const FEATURES = [
+const REASONS: { title: string; rusper: string; vs: Record<Rival, string>; body: string }[] = [
   {
-    feature: "Pricing Model",
-    rusper: "100% Free Forever (BYOK)",
-    details: "Bring your own API key with zero subscriptions, paywalls, or token markups.",
+    title: "Costs nothing",
+    rusper: "Free forever (BYOK)",
+    vs: { wispr: "$12–20 / month", windows: "Free, but basic" },
+    body: "Your own free Groq key. No paywall, no token markup.",
   },
   {
-    feature: "Cloud Latency",
-    rusper: "< 300ms End-to-End",
-    details: "Near-instant speech-to-text powered by Groq LPUs at ~216x real-time speed.",
+    title: "Faster than you blink",
+    rusper: "Under 300 ms",
+    vs: { wispr: "~400–700 ms", windows: "1.5–3 s" },
+    body: "Groq LPUs run Whisper at ~216× real time.",
   },
   {
-    feature: "System Footprint",
+    title: "Barely there",
     rusper: "~25 MB RAM",
-    details: "Native Rust and Tauri v2 desktop core with zero Electron overhead.",
+    vs: { wispr: "~350 MB (Electron)", windows: "Background service" },
+    body: "Native Rust + Tauri v2. No Electron.",
   },
   {
-    feature: "Speech Recognition",
+    title: "Hears you right",
     rusper: "Whisper Large v3 Turbo",
-    details: "State-of-the-art multilingual acoustic model for unmatched transcription accuracy.",
+    vs: { wispr: "Proprietary Whisper", windows: "Microsoft Speech SDK" },
+    body: "State-of-the-art, multilingual, great with accents.",
   },
   {
-    feature: "Privacy & Telemetry",
-    rusper: "Zero Telemetry (Direct HTTPS)",
-    details: "Encrypted HTTPS direct to your private Groq account with no intermediate logging servers.",
+    title: "Keeps it private",
+    rusper: "Zero telemetry",
+    vs: { wispr: "Cloud SaaS logging", windows: "Microsoft diagnostics" },
+    body: "Straight from your PC to your Groq account over HTTPS.",
   },
   {
-    feature: "Voice Smart Editing",
-    rusper: "In-Place Text Transformation",
-    details: "Highlight text anywhere and speak to rewrite, condense, translate, or format.",
+    title: "Edits by voice",
+    rusper: "Highlight + speak",
+    vs: { wispr: "Limited", windows: "None" },
+    body: "Select text, say “make it punchy” or “translate to Spanish”.",
   },
   {
-    feature: "Window Integration",
-    rusper: "Active Focus Restore",
-    details: "Captures foreground HWND, restores focus, and injects text cleanly into the caret.",
+    title: "Knows the room",
+    rusper: "App-aware formatting",
+    vs: { wispr: "Limited", windows: "None" },
+    body: "Code in VS Code, commands in the shell, polish in Gmail.",
   },
   {
-    feature: "Prompt Personas",
-    rusper: "Contextual LLM Formatting",
-    details: "Developer syntax, tone adjustment, email polish, and spoken prompt expansion.",
+    title: "Grows prompts",
+    rusper: "“Make it 50 words”",
+    vs: { wispr: "Basic formatting", windows: "None" },
+    body: "Speak a seed thought, get a full spec back.",
   },
 ];
 
 export function SectionWhy() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const toast = useToast();
+  const [rival, setRival] = useState<Rival>("wispr");
+  const [ticked, setTicked] = useState<Set<number>>(new Set());
+  const [fresh, setFresh] = useState<number | null>(null);
+  const n = ticked.size;
 
-  useGSAP(
-    () => {
-      gsap.from(".why-anim-item", {
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        },
-        opacity: 0,
-        y: 20,
-        stagger: 0.1,
-        duration: 0.6,
-        ease: "power2.out",
-      });
-    },
-    { scope: containerRef }
-  );
+  useEffect(() => {
+    if (n === REASONS.length) toast("All clear! You're convinced. 🎉");
+  }, [n, toast]);
+
+  const toggle = (i: number) => {
+    setTicked((s) => {
+      const next = new Set(s);
+      if (next.has(i)) next.delete(i);
+      else {
+        next.add(i);
+        setFresh(i);
+      }
+      return next;
+    });
+  };
 
   return (
-    <section
-      id="why"
-      ref={containerRef}
-      className="relative pt-10 sm:pt-14 pb-0 overflow-hidden"
-    >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-left">
-
-        {/* Headline */}
-        <div className="why-anim-item mb-8 sm:mb-10">
-          <h2 className="text-3xl sm:text-5xl font-barriecito text-white mb-4 tracking-normal">
-            Why Rusper?
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-300 font-light max-w-2xl leading-relaxed">
-            Engineered for speed, total privacy, and seamless desktop integration. Rusper gives you direct, uncompromised voice dictation with zero monthly fees and zero bloat.
-          </p>
+    <section id="why" className="relative px-4 sm:px-6 py-16 sm:py-24 scroll-mt-24">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="[&>div]:!mb-0">
+            <SectionHead
+              kicker="Why Rusper"
+              title="Eight reasons. Tick the ones you like."
+              sub="Spoiler: it's all of them."
+            />
+          </div>
+          <Reveal className="flex items-center gap-4 rounded-[34px] bg-panel p-3 pr-5 shrink-0 self-start lg:self-auto">
+            <ProgressRing
+              value={n / REASONS.length}
+              size={72}
+              stroke={8}
+              label={<span className="text-[18px] tracking-[-.03em]">{n}/{REASONS.length}</span>}
+            />
+            <div>
+              <div className="kicker text-muted text-[11px] mb-1.5">Compare with</div>
+              <div className="seg !p-1">
+                <button aria-pressed={rival === "wispr"} onClick={() => setRival("wispr")} className="!h-8 !px-3 !text-[13px]">
+                  Wispr Flow
+                </button>
+                <button aria-pressed={rival === "windows"} onClick={() => setRival("windows")} className="!h-8 !px-3 !text-[13px]">
+                  Windows
+                </button>
+              </div>
+            </div>
+          </Reveal>
         </div>
 
-        {/* 3D Skeuomorphic Benchmark Console Deck */}
-        <div className="why-anim-item skeuo-bevel-card p-3 sm:p-5">
-          <div className="skeuo-inner-socket rounded-xl overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs font-mono">
-                <thead>
-                  <tr className="border-b border-white/[0.06] bg-black/40">
-                    <th className="p-4 text-zinc-400 font-medium sm:w-1/4">Feature / Capability</th>
-                    <th className="p-4 bg-[#FE551E]/[0.10] border-x border-[#FE551E]/30 text-white font-bold sm:w-1/3">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[#FE551E]">🎙️ Rusper</span>
-                        <span className="text-[10px] text-white skeuo-button-raised px-2 py-0.5 rounded font-bold">
-                          BYOK
-                        </span>
-                      </div>
-                    </th>
-                    <th className="p-4 text-zinc-400 font-medium">Architecture &amp; Details</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/[0.04]">
-                  {FEATURES.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="p-4 text-zinc-200 font-medium whitespace-nowrap">
-                        {row.feature}
-                      </td>
-                      
-                      {/* Rusper */}
-                      <td className="p-4 bg-[#FE551E]/[0.05] border-x border-[#FE551E]/20 text-white font-medium">
-                        <div className="flex items-center gap-2">
-                          <Check className="w-4 h-4 text-[#FE551E] stroke-[2.5] shrink-0" />
-                          <span className="text-[#FF6E3A] font-semibold">{row.rusper}</span>
+        <div className="rounded-[34px] lg:rounded-[38px] bg-panel p-3 sm:p-4">
+          <div className="masonry">
+            {REASONS.map((r, i) => {
+              const done = ticked.has(i);
+              return (
+                <Reveal key={r.title} delay={(i % 4) * 0.06}>
+                  <div
+                    onClick={() => toggle(i)}
+                    className={`task cursor-pointer select-none ${fresh === i && done ? "anim-glow" : ""}`}
+                    onAnimationEnd={() => setFresh(null)}
+                  >
+                    <div className="flex items-start gap-3">
+                      <button
+                        className={`check mt-0.5 ${done ? "is-done" : ""}`}
+                        aria-pressed={done}
+                        aria-label={`Tick: ${r.title}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggle(i);
+                        }}
+                      >
+                        <Tick />
+                      </button>
+                      <div className="min-w-0">
+                        <h3 className="text-[22px] font-extrabold tracking-[-.01em] leading-[1.22]">{r.title}</h3>
+                        <p className="mt-1 text-[15px] leading-[1.4] text-ink-2">{r.body}</p>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          <span className="tag tag-accent">{r.rusper}</span>
+                          <span key={rival} className="tag anim-pop">
+                            <span className="opacity-60">vs</span> {r.vs[rival]}
+                          </span>
                         </div>
-                      </td>
-
-                      {/* Details */}
-                      <td className="p-4 text-zinc-400 font-light leading-relaxed">
-                        {row.details}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
-
       </div>
-
-      {/* Subtle 5XL Divider Line at the end of section */}
-      <div className="w-full max-w-5xl mx-auto border-t border-white/[0.08] mt-12 sm:mt-16" />
     </section>
   );
 }

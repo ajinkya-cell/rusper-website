@@ -2,37 +2,25 @@ import React from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { SectionWhat } from "@/components/SectionWhat";
+import { SectionTry } from "@/components/SectionTry";
 import { SectionHow } from "@/components/SectionHow";
 import { SectionWhy } from "@/components/SectionWhy";
+import { SectionCTA } from "@/components/SectionCTA";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#000000] text-[#f3f4f8] selection:bg-[#FE551E]/30 selection:text-white flex flex-col justify-between">
-      
-      {/* Top Navigation Bar */}
+    <div className="relative min-h-screen flex flex-col">
       <Navbar />
-
-      {/* Main Content Area */}
-      <main className="flex-1 w-full flex flex-col">
-        
-        {/* Iconic Hero Stage */}
+      <main className="flex-1 w-full">
         <Hero />
-
-        {/* Section 01: What */}
         <SectionWhat />
-
-        {/* Section 02: How */}
+        <SectionTry />
         <SectionHow />
-
-        {/* Section 03: Why */}
         <SectionWhy />
-
+        <SectionCTA />
       </main>
-
-      {/* Polished Typographic Footer */}
       <Footer />
-
     </div>
   );
 }

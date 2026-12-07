@@ -1,292 +1,213 @@
 "use client";
 
-import React, { useRef } from "react";
-import Image from "next/image";
-import { ExternalLink } from "lucide-react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-const PHASES = [
-  {
-    num: "01",
-    title: "Press Insert",
-    description:
-      "Tap the Insert key in any active application or text field. Rusper instantly locks your foreground window focus and activates audio capture with zero latency.",
-  },
-  {
-    num: "02",
-    title: "Speak",
-    description:
-      "Speak your thoughts naturally at 200+ WPM. Audio streams over direct encrypted HTTPS to Groq LPUs executing Whisper Large v3 Turbo in sub-300ms.",
-  },
-  {
-    num: "03",
-    title: "Get Clear-Cut Output",
-    description:
-      "Rusper refines syntax for your target window—formatting code, shell commands, or polished text—and injects it cleanly into your caret with 1-key undo support.",
-  },
-];
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ExternalLink, Share2, Play } from "lucide-react";
+import { Reveal, SectionHead, Tick, Waveform } from "@/components/ui";
+import { useToast } from "@/components/Providers";
 
 const DEMO_YOUTUBE_ID = "JMUou0KCJAM";
 
+const STEPS = [
+  { title: "Press Insert", body: "In any app, any text box. Rusper remembers which window you were in." },
+  { title: "Just talk", body: "200+ words a minute, pauses and all. Audio streams straight to Groq over HTTPS." },
+  { title: "It lands", body: "Tidied for the app you're in — code, shell, email, chat — right at your cursor." },
+];
+
+const MODES = [
+  { id: "ptt", name: "Push-to-talk", body: "Hold the key, talk, let go. Text pastes itself the moment you release." },
+  { id: "review", name: "Review first", body: "Tap once. A little card shows the text — copy, redo with R, or send with Enter." },
+  { id: "toggle", name: "Tap to toggle", body: "Tap to start, tap again to stop. Great for long rants." },
+];
+
+const TYPED = "Hey, can we move standup to 10?";
+
 export function SectionHow() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
+  const toast = useToast();
+  const [step, setStep] = useState(0); // 0 idle, 1..3 progress
+  const [typed, setTyped] = useState("");
+  const [keyDown, setKeyDown] = useState(false);
+  const [mode, setMode] = useState("ptt");
+  const [playing, setPlaying] = useState(false);
+  const level = useRef(0.7);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
-  useGSAP(
-    () => {
-      gsap.from(".how-anim-item", {
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        },
-        opacity: 0,
-        y: 20,
-        stagger: 0.1,
-        duration: 0.6,
-        ease: "power2.out",
-      });
+  const run = useCallback(() => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setTyped("");
+    setStep(1);
+    setKeyDown(true);
+    timers.current.push(setTimeout(() => setKeyDown(false), 180));
+    timers.current.push(setTimeout(() => setStep(2), 600));
+    timers.current.push(setTimeout(() => setStep(3), 2200));
+    TYPED.split("").forEach((_, i) =>
+      timers.current.push(setTimeout(() => setTyped(TYPED.slice(0, i + 1)), 2300 + i * 28))
+    );
+  }, []);
 
-      // Video showcase entrance trigger
-      gsap.from(".how-video-showcase", {
-        scrollTrigger: {
-          trigger: ".how-video-showcase",
-          start: "top 85%",
-          toggleActions: "play none none reverse",
-        },
-        opacity: 0,
-        y: 30,
-        scale: 0.98,
-        duration: 0.7,
-        ease: "power3.out",
-      });
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-      // Subtle ambient hover float for waveform pill
-      gsap.to(".waveform-pill-glow", {
-        y: -3,
-        duration: 2.4,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-
-      // Soft breathing glow behind video monitor
-      if (glowRef.current) {
-        gsap.to(glowRef.current, {
-          opacity: 0.8,
-          scale: 1.05,
-          duration: 3.5,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-      }
-    },
-    { scope: containerRef }
-  );
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(`https://www.youtube.com/watch?v=${DEMO_YOUTUBE_ID}`);
+      toast("Link copied. Go spread the word.");
+    } catch {
+      toast("Couldn't copy. Try the YouTube button instead.");
+    }
+  };
 
   return (
-    <section
-      id="how"
-      ref={containerRef}
-      className="relative pt-10 sm:pt-14 pb-0 overflow-hidden"
-    >
-      <div className="max-w-5xl lg:max-w-6xl mx-auto px-4 sm:px-6 relative z-10 text-left">
+    <section id="how" className="relative px-4 sm:px-6 py-16 sm:py-24 scroll-mt-24">
+      <div className="max-w-6xl mx-auto">
+        <SectionHead kicker="How it works" title="Press. Talk. Done." sub="Three steps, about one second. Smash the key to see it." />
 
-        {/* Headline */}
-        <div className="how-anim-item mb-8 sm:mb-10 max-w-4xl">
-          <h2 className="text-3xl sm:text-5xl font-barriecito text-white mb-4 tracking-normal">
-            How does it work?
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-300 font-light max-w-2xl leading-relaxed">
-            Three simple phases from spoken thought to formatted text inside your active application.
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-4 items-stretch">
+          {/* The big key */}
+          <Reveal className="rounded-[34px] bg-panel p-6 flex flex-col items-center justify-center gap-5 min-h-[300px]">
+            <button
+              onClick={run}
+              onPointerDown={() => setKeyDown(true)}
+              onPointerUp={() => setKeyDown(false)}
+              onPointerLeave={() => setKeyDown(false)}
+              aria-label="Press the Insert key"
+              className="relative w-[200px] h-[150px] rounded-[34px] bg-card grid place-items-center"
+              style={{
+                boxShadow: keyDown
+                  ? "inset 0 -2px 0 var(--line), 0 2px 0 var(--line)"
+                  : "inset 0 -8px 0 var(--line), 0 18px 30px -20px rgba(0,0,0,.5)",
+                transform: keyDown ? "translateY(6px) scale(.98)" : "none",
+                transition: "transform .2s var(--spring), box-shadow .2s var(--spring)",
+              }}
+            >
+              <span className="text-[34px] font-black tracking-[-.03em]">Insert</span>
+              <span
+                className={`absolute top-4 right-4 w-3 h-3 rounded-full ${step > 0 && step < 3 ? "bg-rec anim-blink" : "bg-line"}`}
+              />
+            </button>
+            <p className="text-[14px] font-extrabold text-muted text-center">
+              {step === 0 ? "Go on. Press it." : step === 3 ? "Again? Press it again." : "Listening…"}
+            </p>
+          </Reveal>
+
+          {/* The three steps */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {STEPS.map((s, i) => {
+              const n = i + 1;
+              const on = step >= n;
+              const now = step === n;
+              return (
+                <Reveal
+                  key={s.title}
+                  delay={i * 0.08}
+                  className={`rounded-[34px] p-5 flex flex-col transition-colors duration-500 ${on ? "bg-card" : "bg-panel"} ${
+                    now ? "ring-4 ring-rec/35" : "ring-0 ring-transparent"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`w-11 h-11 rounded-full grid place-items-center text-[15px] font-black transition-colors duration-300 ${
+                        on ? "bg-rec text-white" : "bg-card text-muted"
+                      }`}
+                    >
+                      {step > n ? <Tick size={16} /> : `0${n}`}
+                    </span>
+                    {now && <span className="kicker text-rec text-[11px] anim-pop">now</span>}
+                  </div>
+                  <h3 className="mt-5 text-[24px] font-black tracking-[-.02em]">{s.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-[1.45] text-ink-2">{s.body}</p>
+
+                  <div className="mt-auto pt-5 min-h-[86px] flex items-end">
+                    {n === 1 && (
+                      <div className="flex gap-1.5">
+                        {["Ins", "Home", "PgUp"].map((k) => (
+                          <span key={k} className={`kbd !h-9 !px-3 ${k === "Ins" && on ? "!bg-rec !text-white !shadow-none" : ""}`}>
+                            {k}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {n === 2 && (
+                      <div className="w-full rounded-[20px] bg-wave px-3 py-2">
+                        <Waveform level={level} active={step === 2} bars={22} height={34} />
+                      </div>
+                    )}
+                    {n === 3 && (
+                      <div className="w-full rounded-[18px] bg-panel px-3.5 py-3 text-[15px] font-extrabold min-h-[48px]">
+                        {typed}
+                        <span className="inline-block w-[3px] h-[16px] align-[-2px] ml-0.5 rounded-full bg-rec anim-blink" />
+                      </div>
+                    )}
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Two-Column Deck + Visual Diagram Workflow */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_240px] xl:grid-cols-[1fr_270px] gap-6 lg:gap-8 items-center">
-          
-          {/* Left: 3D Machined Console Deck */}
-          <div className="how-anim-item skeuo-bevel-card p-4 sm:p-6 space-y-3">
-            {PHASES.map((phase) => (
-              <div
-                key={phase.num}
-                className="skeuo-inner-socket-hover p-5 sm:p-6 rounded-xl flex flex-col sm:flex-row sm:items-start justify-between gap-4 sm:gap-8 group"
-              >
-                {/* Left Side: Sunken Number Sub-well & Phase Title */}
-                <div className="flex items-center gap-3.5 sm:w-2/5 shrink-0">
-                  <div className="w-8 h-8 rounded-lg skeuo-sub-well flex items-center justify-center shrink-0">
-                    <span className="text-xs font-mono font-bold text-[#FE551E]">
-                      {phase.num}
-                    </span>
-                  </div>
-                  <h3 className="text-sm sm:text-base font-mono font-medium text-white group-hover:text-[#FE551E] transition-colors">
-                    {phase.title}
-                  </h3>
-                </div>
-
-                {/* Right Side: Description */}
-                <div className="sm:w-3/5 pl-11 sm:pl-0">
-                  <p className="text-xs sm:text-sm font-mono text-zinc-400 font-light leading-relaxed">
-                    {phase.description}
-                  </p>
-                </div>
-              </div>
+        {/* Modes */}
+        <Reveal className="mt-4 rounded-[34px] bg-panel p-4 sm:p-5 flex flex-col md:flex-row md:items-center gap-4">
+          <div className="seg self-start shrink-0 max-w-full overflow-x-auto no-scrollbar">
+            {MODES.map((m) => (
+              <button key={m.id} aria-pressed={mode === m.id} onClick={() => setMode(m.id)}>
+                {m.name}
+              </button>
             ))}
           </div>
+          <p key={mode} className="anim-pop text-[16px] text-ink-2 px-1">
+            {MODES.find((m) => m.id === mode)?.body}
+          </p>
+        </Reveal>
 
-          {/* Right: Visual Illustrated Flow Diagram */}
-          <div className="hidden lg:flex flex-col justify-between h-full min-h-[390px] py-2 relative select-none">
-            
-            {/* Top Flow: Arrow 1 -> Waveform Pill -> Arrow 2 */}
-            <div className="flex flex-col items-center gap-1">
-              
-              {/* Arrow 1: Curve arrow from Phase 1 to Waveform (shifted left, rotated 15deg clockwise to 50deg) */}
-              <div className="relative w-30 h-30 -translate-x-20">
-                <Image
-                  src="/curve-arrow.png"
-                  alt="Curve arrow towards waveform"
-                  fill
-                  className="object-contain invert brightness-200 rotate-[70deg]"
-                />
-              </div>
-
-              {/* Waveform Capsule Pill (shifted a little left) */}
-              <div className="waveform-pill-glow relative w-36 h-10 -translate-y-4 -translate-x-8 my-1">
-                <Image
-                  src="/audiowaveform.png"
-                  alt="Audio waveform capsule"
-                  fill
-                  className="object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.12)]"
-                />
-              </div>
-
-              {/* Arrow 2: Rotated curve arrow from Waveform to Phase 2 (shifted a little left) */}
-              <div className="relative w-30 h-30 -translate-x-18">
-                <Image
-                  src="/curve-arrow.png"
-                  alt="Curve arrow towards speak phase"
-                  fill
-                  className="object-contain invert brightness-200 rotate-[180deg]"
-                />
-              </div>
-            </div>
-
-            {/* Bottom Flow: Arrow 3 -> 'whatever you have spoken' in Barriecito font (placed more downwards) */}
-            <div className="flex flex-col items-start gap-1 pl-4 mt-6 translate-y-3">
-              
-              {/* Arrow 3: Arrow Right from Phase 3 pointing directly to Output text */}
-              <div className="relative w-30 h-30 -translate-x-8 translate-y-10">
-                <Image
-                  src="/arrow-right.png"
-                  alt="Arrow towards output"
-                  fill
-                  className="object-contain invert brightness-200 -rotate-[10deg]"
-                />
-              </div>
-
-              {/* Annotation Text in Barriecito font */}
-              <div className="font-barriecito translate-x-15 text-lg text-white leading-tight tracking-wide pl-6 select-none ">
-                whatever 
-                you have 
-                spoken
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Mobile/Tablet Fallback Flow Widget */}
-        <div className="lg:hidden mt-6 flex flex-col items-center gap-3 p-4 rounded-xl skeuo-bevel-card">
-          <div className="relative w-36 h-10">
-            <Image
-              src="/audiowaveform.png"
-              alt="Audio waveform capsule"
-              fill
-              className="object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.15)]"
-            />
-          </div>
-          <div className="font-barriecito text-lg text-white text-center">
-            whatever you have spoken
-          </div>
-        </div>
-
-        {/* ==========================================================================
-            DEMONSTRATION VIDEO STUDIO DECK (Skeuomorphic Hardware Enclosure)
-            ========================================================================== */}
-        <div className="how-video-showcase mt-14 sm:mt-20 relative">
-          
-          {/* Ambient Radial Backlight Glow */}
-          <div
-            ref={glowRef}
-            className="absolute -inset-6 sm:-inset-10 bg-[#FE551E]/15 blur-3xl rounded-3xl -z-10 pointer-events-none opacity-50"
-          />
-
-          {/* Section Subtitle */}
-          <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <h3 className="text-2xl sm:text-3xl font-barriecito text-white tracking-normal">
-                See Rusper in action
-              </h3>
-            </div>
-            <p className="text-xs sm:text-sm font-mono text-zinc-400 max-w-md">
-              Watch real-time voice dictation, smart contextual prompt expansion, and instant in-place code editing.
-            </p>
-          </div>
-
-          {/* 3D Machined Console Chassis */}
-          <div className="skeuo-bevel-card p-3.5 sm:p-6 relative overflow-hidden">
-            
-            {/* Top Hardware Header Bar */}
-            <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/[0.08] text-xs font-mono">
-              
-              {/* Left: Quick demo label */}
-              <div className="px-2.5 py-1 rounded-md skeuo-sub-well">
-                <span className="text-[11px] font-bold text-zinc-300 tracking-wide">
-                  Quick demo
-                </span>
-              </div>
-
-              {/* Right: Direct YouTube Link */}
+        {/* The demo video */}
+        <Reveal className="mt-16 sm:mt-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <h3 className="text-[32px] font-black tracking-[-.03em] leading-none">See it for real</h3>
+            <div className="flex gap-2">
+              <button onClick={share} className="press inline-flex items-center gap-2 h-11 px-4 rounded-full bg-panel text-[14px] font-extrabold">
+                <Share2 className="w-4 h-4" strokeWidth={2.8} /> Share
+              </button>
               <a
                 href={`https://www.youtube.com/watch?v=${DEMO_YOUTUBE_ID}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg skeuo-keycap text-zinc-300 hover:text-white transition-colors text-[11px] hover:border-white/30"
-                aria-label="Open on YouTube"
+                className="press inline-flex items-center gap-2 h-11 px-4 rounded-full bg-panel text-[14px] font-extrabold"
               >
-                <span>Watch on YouTube</span>
-                <ExternalLink className="w-3 h-3 text-[#FE551E]" />
+                YouTube <ExternalLink className="w-4 h-4" strokeWidth={2.8} />
               </a>
-
             </div>
-
-            {/* Recessed Video Display Monitor Socket */}
-            <div className="relative aspect-video w-full rounded-xl overflow-hidden skeuo-inner-socket border border-white/[0.08] shadow-2xl bg-black">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${DEMO_YOUTUBE_ID}?rel=0&modestbranding=1`}
-                title="Rusper AI Voice Dictation Demonstration"
-                className="w-full h-full border-0 absolute inset-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </div>
-
           </div>
-
-        </div>
-
+          <div className="rounded-[34px] lg:rounded-[40px] bg-panel p-2.5 sm:p-3">
+            <div className="relative aspect-video rounded-[26px] lg:rounded-[30px] overflow-hidden bg-wave">
+              {playing ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${DEMO_YOUTUBE_ID}?rel=0&modestbranding=1&autoplay=1`}
+                  title="Rusper demo"
+                  className="absolute inset-0 w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              ) : (
+                <button onClick={() => setPlaying(true)} className="group absolute inset-0 w-full h-full" aria-label="Play the demo video">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`https://i.ytimg.com/vi/${DEMO_YOUTUBE_ID}/maxresdefault.jpg`}
+                    alt=""
+                    className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-85 transition-opacity duration-500"
+                  />
+                  <span className="absolute inset-0 grid place-items-center">
+                    <span
+                      className="w-[84px] h-[84px] rounded-full bg-rec grid place-items-center transition-transform duration-300 group-hover:scale-110 group-active:scale-90"
+                      style={{ animation: "breathe 3s ease-in-out infinite", transitionTimingFunction: "var(--spring)" }}
+                    >
+                      <Play className="w-8 h-8 text-white translate-x-0.5" fill="currentColor" />
+                    </span>
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+        </Reveal>
       </div>
-
-      {/* Subtle 5XL Divider Line at the end of section */}
-      <div className="w-full max-w-5xl mx-auto border-t border-white/[0.08] mt-12 sm:mt-16" />
     </section>
   );
 }
-
-

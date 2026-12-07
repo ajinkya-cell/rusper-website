@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Read — Rusper | A Letter from the Lone Engineer",
@@ -10,25 +11,30 @@ export const metadata: Metadata = {
 
 export default function ReadPage() {
   return (
-    <div className="min-h-screen bg-black text-zinc-300 font-sans selection:bg-[#FE551E]/30 selection:text-white">
+    <div className="min-h-screen flex flex-col">
       {/* Top Navbar */}
       <Navbar />
 
       {/* Pure Text Letter Canvas */}
-      <main className="max-w-2xl mx-auto px-6 pt-12 pb-24 text-left">
+      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 text-left">
         
         {/* Header */}
-        <header className="mb-10 space-y-2">
-          <h1 className="text-3xl sm:text-4xl font-serif italic text-white tracking-tight">
-            To Community
+        <header className="mb-8 px-1 anim-rise">
+          <span className="kicker text-rec">A letter</span>
+          <h1 className="mt-2 text-[44px] sm:text-[64px] font-black tracking-[-.04em] leading-[.98]">
+            To the community
           </h1>
-          <p className="text-xs text-zinc-500 font-mono">
-            By Ajinkya • Solo Developer • March 2026
-          </p>
+          <div className="mt-5 flex items-center gap-3">
+            <span className="w-12 h-12 rounded-full bg-lime text-lime-ink grid place-items-center text-[18px] font-black">A</span>
+            <div className="leading-tight">
+              <div className="text-[16px] font-black">Ajinkya</div>
+              <div className="text-[13px] font-extrabold text-muted">Solo developer · March 2026</div>
+            </div>
+          </div>
         </header>
 
         {/* Letter Body */}
-        <article className="space-y-6 text-[15px] sm:text-base leading-relaxed text-zinc-300">
+        <article className="anim-sheet rounded-[34px] lg:rounded-[38px] bg-panel p-3 sm:p-4"><div className="rounded-[26px] bg-card p-6 sm:p-10 space-y-6 text-[17px] leading-[1.6] text-ink-2">
           <p>
             Voice dictation is one of the most powerful ways to think, write, and code at the speed of thought. But when I looked at the existing landscape, nearly every tool charged $12 to $20 a month for what was essentially a simple API wrapper bundled inside a 400MB Electron app that routed private microphone audio through centralized servers.
           </p>
@@ -42,46 +48,46 @@ export default function ReadPage() {
           </p>
 
           <div className="pt-2 space-y-3">
-            <h2 className="text-base font-semibold text-white">
+            <h2 className="text-[24px] font-black tracking-[-.02em] text-ink">
               Project Artifacts
             </h2>
-            <ul className="list-disc list-inside space-y-2 text-zinc-300 pl-1">
-              <li>
+            <ul className="space-y-2">
+              <li className="flex flex-wrap items-center gap-x-2 rounded-[18px] bg-panel px-4 py-3">
                 Source Code:{" "}
                 <a
                   href="https://github.com/ajinkya-cell/rusper"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white underline underline-offset-4 hover:text-[#FE551E] transition-colors"
+                  className="text-ink underline decoration-rec decoration-[3px] underline-offset-4 hover:text-rec transition-colors"
                 >
                   GitHub Repository (AGPL-3.0)
                 </a>
               </li>
-              <li>
+              <li className="flex flex-wrap items-center gap-x-2 rounded-[18px] bg-panel px-4 py-3">
                 Windows Installer:{" "}
                 <a
                   href="https://github.com/ajinkya-cell/rusper/releases"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white underline underline-offset-4 hover:text-[#FE551E] transition-colors"
+                  className="text-ink underline decoration-rec decoration-[3px] underline-offset-4 hover:text-rec transition-colors"
                 >
                   Download Latest Release (.exe)
                 </a>
               </li>
-              <li>
+              <li className="flex flex-wrap items-center gap-x-2 rounded-[18px] bg-panel px-4 py-3">
                 Knowledge Base:{" "}
                 <Link
                   href="/faqs"
-                  className="text-white underline underline-offset-4 hover:text-[#FE551E] transition-colors"
+                  className="text-ink underline decoration-rec decoration-[3px] underline-offset-4 hover:text-rec transition-colors"
                 >
                   Frequently Asked Questions
                 </Link>
               </li>
-              <li>
+              <li className="flex flex-wrap items-center gap-x-2 rounded-[18px] bg-panel px-4 py-3">
                 Issue Tracker:{" "}
                 <Link
                   href="/report"
-                  className="text-white underline underline-offset-4 hover:text-[#FE551E] transition-colors"
+                  className="text-ink underline decoration-rec decoration-[3px] underline-offset-4 hover:text-rec transition-colors"
                 >
                   Submit a Bug Report or Feedback
                 </Link>
@@ -90,7 +96,7 @@ export default function ReadPage() {
           </div>
 
           <div className="pt-2 space-y-3">
-            <h2 className="text-base font-semibold text-white">
+            <h2 className="text-[24px] font-black tracking-[-.02em] text-ink">
               How to Contribute
             </h2>
             <p>
@@ -99,7 +105,7 @@ export default function ReadPage() {
                 href="https://github.com/ajinkya-cell/rusper"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white underline underline-offset-4 hover:text-[#FE551E] transition-colors"
+                className="text-ink underline decoration-rec decoration-[3px] underline-offset-4 hover:text-rec transition-colors"
               >
                 GitHub
               </a>.
@@ -107,7 +113,7 @@ export default function ReadPage() {
           </div>
 
           <div className="pt-2 space-y-3">
-            <h2 className="text-base font-semibold text-white">
+            <h2 className="text-[24px] font-black tracking-[-.02em] text-ink">
               Available for Hire
             </h2>
             <p>
@@ -119,7 +125,7 @@ export default function ReadPage() {
                 href="https://www.ajinkya.org/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white underline underline-offset-4 hover:text-[#FE551E] transition-colors"
+                className="text-ink underline decoration-rec decoration-[3px] underline-offset-4 hover:text-rec transition-colors"
               >
                 portfolio
               </a>, view my other work on{" "}
@@ -127,26 +133,27 @@ export default function ReadPage() {
                 href="https://github.com/ajinkya-cell"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white underline underline-offset-4 hover:text-[#FE551E] transition-colors"
+                className="text-ink underline decoration-rec decoration-[3px] underline-offset-4 hover:text-rec transition-colors"
               >
                 GitHub
               </a>, or reach me directly at{" "}
               <a
                 href="mailto:ajinkyaadharkar@gmail.com"
-                className="text-white underline underline-offset-4 hover:text-[#FE551E] transition-colors"
+                className="text-ink underline decoration-rec decoration-[3px] underline-offset-4 hover:text-rec transition-colors"
               >
                 ajinkyaadharkar@gmail.com
               </a>.
             </p>
           </div>
 
-          <div className="pt-8 border-t border-zinc-900 space-y-1 text-zinc-400">
-            <p className="text-white font-medium">Ajinkya</p>
-            <p className="text-xs text-zinc-500 font-mono">Creator of Rusper</p>
+          <div className="pt-6 space-y-0.5">
+            <p className="text-ink text-[20px] font-black">— Ajinkya</p>
+            <p className="text-[14px] font-extrabold text-muted">Creator of Rusper</p>
           </div>
-        </article>
+        </div></article>
 
       </main>
+      <Footer />
     </div>
   );
 }
