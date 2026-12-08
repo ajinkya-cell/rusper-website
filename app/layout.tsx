@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://github.com/ajinkya-cell/rusper"),
   title: "Rusper — Say it. It types itself.",
   description:
-    "Free voice dictation for Windows. Ramble into any app and get clean text back in under 300 ms. Rust-light (~25 MB), bring your own free Groq key, no subscription.",
+    "Free voice dictation for Windows. Ramble into any app and get clean text back in about a second. Rust-light (~25 MB), bring your own free Gemini key, no subscription.",
   icons: {
     icon: "/icon.svg",
   },
   openGraph: {
     title: "Rusper — Say it. It types itself.",
-    description: "Ramble into any Windows app. Clean text lands at your cursor in under 300 ms. Free forever.",
+    description: "Ramble into any Windows app. Clean text lands at your cursor in about a second. Free forever.",
     url: "https://github.com/ajinkya-cell/rusper",
     siteName: "Rusper",
     images: [{ url: "/logo.png", width: 1024, height: 1024, alt: "Rusper" }],

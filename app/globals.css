@@ -422,6 +422,10 @@ body {
   from { stroke-dashoffset: 20; }
   to { stroke-dashoffset: 0; }
 }
+@keyframes packet {
+  from { left: -40px; }
+  to { left: 100%; }
+}
 @keyframes draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }

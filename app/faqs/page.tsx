@@ -20,7 +20,7 @@ const CATEGORIES = [
   { id: "Custom Vocabulary & App-Aware Context", label: "Custom Vocabulary", icon: "📚" },
   { id: "Global Hotkeys & Native Windows Injection", label: "Global Hotkeys", icon: "⌨️" },
   { id: "Operating Modes & Glassmorphic HUD", label: "Operating Modes", icon: "🎙️" },
-  { id: "Sub-300ms Speed, Privacy & $0 BYOK Model", label: "Speed, Privacy & BYOK", icon: "⚡" },
+  { id: "Speed, Privacy & $0 BYOK Model", label: "Speed, Privacy & BYOK", icon: "⚡" },
 ];
 
 const FAQ_DATA: FAQItem[] = [
@@ -158,7 +158,7 @@ const FAQ_DATA: FAQItem[] = [
           <li><strong className="text-ink">Highlight</strong> any text in any application (VS Code, Word, Chrome, Slack, Notion, etc.).</li>
           <li><strong className="text-ink">Press your Smart Edit hotkey</strong> (default <kbd className="px-1.5 py-0.5 rounded-[8px] bg-panel text-ink font-mono text-xs">Ctrl + Alt + Space</kbd> or custom key).</li>
           <li><strong className="text-ink">Speak your instruction</strong> (e.g., <em className="text-ink">&quot;translate this to Spanish&quot;</em>, <em className="text-ink">&quot;make this punchy&quot;</em>, <em className="text-ink">&quot;turn into bullet points&quot;</em>, <em className="text-ink">&quot;fix spelling and grammar&quot;</em>).</li>
-          <li><strong className="text-ink">Release:</strong> Rusper sends your selection + voice instruction to Groq, transforms the text, and instantly replaces the highlighted selection in-place.</li>
+          <li><strong className="text-ink">Release:</strong> Rusper sends your selection + voice instruction to Google Gemini (Gemini 3.5 Flash-Lite), transforms the text, and instantly replaces the highlighted selection in-place.</li>
         </ol>
       </div>
     ),
@@ -386,7 +386,7 @@ const FAQ_DATA: FAQItem[] = [
           <li className="flex items-start gap-2">
             <span className="text-rec mt-1 shrink-0">•</span>
             <div>
-              <strong className="text-ink">Push-to-Talk Capsule (Speed Mode):</strong> Hold your hotkey while talking. Releasing the key automatically transcribes and pastes the text directly at your cursor in under 300ms.
+              <strong className="text-ink">Push-to-Talk Capsule (Speed Mode):</strong> Hold your hotkey while talking. Releasing the key automatically transcribes and pastes the text directly at your cursor, about 1 second end to end.
             </div>
           </li>
           <li className="flex items-start gap-2">
@@ -443,43 +443,43 @@ const FAQ_DATA: FAQItem[] = [
     ),
   },
 
-  // Category 6: Sub-300ms Speed, Privacy & $0 BYOK Model
+  // Category 6: Speed, Privacy & $0 BYOK Model
   {
     id: "q6-1",
-    category: "Sub-300ms Speed, Privacy & $0 BYOK Model",
+    category: "Speed, Privacy & $0 BYOK Model",
     categoryIcon: "⚡",
-    question: "How does Rusper achieve sub-300ms transcription latency?",
+    question: "How fast is Rusper?",
     answer: (
       <p className="text-ink-2  text-sm leading-relaxed">
-        Rusper runs on <strong className="text-ink">Groq&apos;s specialized Language Processing Units (LPUs)</strong>. Groq LPUs execute OpenAI&apos;s <strong className="text-rec">Whisper Large v3 Turbo</strong> model in the cloud at <strong className="text-ink">~216x real-time speed</strong>, giving you instantaneous transcription faster than local GPUs and without heating up your computer.
+        <strong className="text-ink">About 1 second, end to end</strong>, from letting go of the key to text at your cursor. Rusper streams your voice to Google&apos;s <strong className="text-rec">Gemini 3.5 Transcribe Live</strong> <strong className="text-ink">while you are still talking</strong>, so the transcript is already finished the moment you let go of the key. The cleanup pass runs on the fast <strong className="text-ink">Gemini 3.5 Flash-Lite</strong> model. It all happens in the cloud, so there&apos;s no heavy local model heating up your computer. If Gemini ever hiccups, Rusper falls back automatically (and to Groq, if you&apos;ve added an optional backup key).
       </p>
     ),
   },
   {
     id: "q6-2",
-    category: "Sub-300ms Speed, Privacy & $0 BYOK Model",
+    category: "Speed, Privacy & $0 BYOK Model",
     categoryIcon: "⚡",
     question: "Why is Rusper 100% Free Forever with no monthly subscription?",
     answer: (
       <p className="text-ink-2  text-sm leading-relaxed">
-        Commercial dictation apps charge $12 to $20 every month primarily to cover their centralized server markups and paywalls. Rusper operates on the <strong className="text-ink">BYOK (Bring Your Own Key)</strong> model—you plug in your own free API key from <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" className="text-rec hover:underline">console.groq.com</a>. Groq offers generous free-tier quotas that are more than enough for daily voice dictation.
+        Commercial dictation apps charge $12 to $20 every month primarily to cover their centralized server markups and paywalls. Rusper operates on the <strong className="text-ink">BYOK (Bring Your Own Key)</strong> model—you plug in your own free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" className="text-rec hover:underline">Google AI Studio</a>. Its free tier is plenty for everyday dictation.
       </p>
     ),
   },
   {
     id: "q6-3",
-    category: "Sub-300ms Speed, Privacy & $0 BYOK Model",
+    category: "Speed, Privacy & $0 BYOK Model",
     categoryIcon: "⚡",
     question: "Where is my voice audio stored, and who can access it?",
     answer: (
       <p className="text-ink-2  text-sm leading-relaxed">
-        Your audio is never sent to any third-party SaaS middleman, database, or telemetry service. It streams over encrypted HTTPS directly from your PC to your private Groq account. Rusper stores zero audio logs on disk or in the cloud.
+        Your audio is never sent to any third-party SaaS middleman, database, or telemetry service. It streams over encrypted HTTPS directly from your PC to Google Gemini using your own API key. Rusper stores zero audio logs on disk or in the cloud.
       </p>
     ),
   },
   {
     id: "q6-4",
-    category: "Sub-300ms Speed, Privacy & $0 BYOK Model",
+    category: "Speed, Privacy & $0 BYOK Model",
     categoryIcon: "⚡",
     question: "Why does Rusper use only ~25 MB of RAM compared to 300+ MB on Electron?",
     answer: (

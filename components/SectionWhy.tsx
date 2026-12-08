@@ -6,18 +6,17 @@ import { useToast } from "@/components/Providers";
 
 type Rival = "wispr" | "windows";
 
-const REASONS: { title: string; rusper: string; vs: Record<Rival, string>; body: string }[] = [
+const REASONS: { title: string; rusper: string; vs?: Record<Rival, string>; body: string }[] = [
   {
     title: "Costs nothing",
     rusper: "Free forever (BYOK)",
     vs: { wispr: "$12–20 / month", windows: "Free, but basic" },
-    body: "Your own free Groq key. No paywall, no token markup.",
+    body: "Your own free Gemini key. No paywall, no token markup.",
   },
   {
-    title: "Faster than you blink",
-    rusper: "Under 300 ms",
-    vs: { wispr: "~400–700 ms", windows: "1.5–3 s" },
-    body: "Groq LPUs run Whisper at ~216× real time.",
+    title: "Keeps up with you",
+    rusper: "About 1 s, end to end",
+    body: "Gemini hears you while you talk, so text lands about a second after you stop.",
   },
   {
     title: "Barely there",
@@ -27,7 +26,7 @@ const REASONS: { title: string; rusper: string; vs: Record<Rival, string>; body:
   },
   {
     title: "Hears you right",
-    rusper: "Whisper Large v3 Turbo",
+    rusper: "Gemini 3.5 Transcribe",
     vs: { wispr: "Proprietary Whisper", windows: "Microsoft Speech SDK" },
     body: "State-of-the-art, multilingual, great with accents.",
   },
@@ -35,7 +34,7 @@ const REASONS: { title: string; rusper: string; vs: Record<Rival, string>; body:
     title: "Keeps it private",
     rusper: "Zero telemetry",
     vs: { wispr: "Cloud SaaS logging", windows: "Microsoft diagnostics" },
-    body: "Straight from your PC to your Groq account over HTTPS.",
+    body: "Straight from your PC to your own Gemini account over HTTPS.",
   },
   {
     title: "Edits by voice",
@@ -140,9 +139,11 @@ export function SectionWhy() {
                         <p className="mt-1 text-[15px] leading-[1.4] text-ink-2">{r.body}</p>
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           <span className="tag tag-accent">{r.rusper}</span>
-                          <span key={rival} className="tag anim-pop">
-                            <span className="opacity-60">vs</span> {r.vs[rival]}
-                          </span>
+                          {r.vs && (
+                            <span key={rival} className="tag anim-pop">
+                              <span className="opacity-60">vs</span> {r.vs[rival]}
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>

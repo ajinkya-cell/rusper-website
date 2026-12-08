@@ -84,7 +84,7 @@ export function SectionCTA() {
             <br /> a little jealous.
           </h2>
           <p className="mt-5 text-[18px] text-white/85 max-w-md mx-auto">
-            Free forever. Windows 10 &amp; 11. About 25 MB. Set up in two minutes with a free Groq key.
+            Free forever. Windows 10 &amp; 11. About 25 MB. Set up in two minutes with a free Gemini key.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-5">
             <a

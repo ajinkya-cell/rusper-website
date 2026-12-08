@@ -5,7 +5,7 @@ import { Download, Github, ArrowDown } from "lucide-react";
 import { RecordDemo } from "@/components/RecordDemo";
 
 const PROOF = [
-  { big: "<300", small: "ms to text" },
+  { big: "~1 s", small: "end to end" },
   { big: "25", small: "MB of RAM" },
   { big: "$0", small: "forever" },
 ];

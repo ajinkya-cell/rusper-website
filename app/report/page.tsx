@@ -14,7 +14,7 @@ import {
 
 const CATEGORIES = [
   { id: "audio", label: "Audio & Microphone", icon: "🎙️" },
-  { id: "inference", label: "Inference & Groq API", icon: "⚡" },
+  { id: "inference", label: "Inference & Gemini API", icon: "⚡" },
   { id: "hotkey", label: "Hotkeys & Windows Injection", icon: "⌨️" },
   { id: "smart-edit", label: "Voice Smart Editing", icon: "✂️" },
   { id: "prompts", label: "Prompt Personas & LLM", icon: "🧠" },
@@ -66,7 +66,7 @@ export default function ReportPage() {
     actualBehavior: "",
     additionalNotes: "",
     logs: "",
-    customModel: "whisper-large-v3-turbo",
+    customModel: "gemini-3.5-transcribe-live",
   });
 
   const [loading, setLoading] = useState(false);
@@ -137,7 +137,7 @@ export default function ReportPage() {
       actualBehavior: "",
       additionalNotes: "",
       logs: "",
-      customModel: "whisper-large-v3-turbo",
+      customModel: "gemini-3.5-transcribe-live",
     });
   };
 
@@ -295,7 +295,7 @@ export default function ReportPage() {
               <textarea rows={3} value={formData.additionalNotes} onChange={set("additionalNotes")} placeholder="Type it. You do you." className="field resize-y leading-[1.45]" aria-label="Anything else" />
               <label className="block">
                 <Label>Logs (optional)</Label>
-                <textarea rows={3} value={formData.logs} onChange={set("logs")} placeholder="Paste error messages or Groq status codes…" className="field resize-y font-mono !text-[13px] leading-[1.5]" />
+                <textarea rows={3} value={formData.logs} onChange={set("logs")} placeholder="Paste error messages or Gemini API status codes…" className="field resize-y font-mono !text-[13px] leading-[1.5]" />
               </label>
             </Group>
 

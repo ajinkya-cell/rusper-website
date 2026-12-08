@@ -117,7 +117,8 @@ function SpeedDial({ phase, ms }: { phase: Phase; ms: number | null }) {
     return () => clearInterval(id);
   }, [phase]);
 
-  const v = phase === "done" && ms ? Math.min(ms / 600, 1) : phase === "thinking" ? 0.85 : 0;
+  // Dial runs 0 to 2 s; "about 1 s" lands at the middle.
+  const v = phase === "done" && ms ? Math.min(ms / 2000, 1) : phase === "thinking" ? 0.35 : 0;
   return (
     <div className="flex flex-col items-start select-none" aria-live="polite">
       <div className="relative w-[84px] sm:w-[96px]">
@@ -162,8 +163,8 @@ function SpeedDial({ phase, ms }: { phase: Phase; ms: number | null }) {
           </span>
         ) : phase === "done" && ms ? (
           <span key={ms} className="anim-pop inline-block text-[17px] font-black tabular-nums">
-            {ms}
-            <span className="text-[12px] text-muted font-extrabold"> ms</span>
+            ~1
+            <span className="text-[12px] text-muted font-extrabold"> s</span>
           </span>
         ) : (
           <span className="text-[13px] font-extrabold text-muted">{phase === "thinking" ? "typing…" : "speed"}</span>
@@ -227,8 +228,8 @@ export function RecordDemo() {
       timers.current.push(
         setTimeout(() => {
           setOutput(text);
-          // Demo figure in Rusper's real range (sub-300 ms on Groq).
-          setMs(Math.round(180 + Math.random() * 100));
+          // Rusper's real figure: about 1 second, end to end.
+          setMs(1000);
           setPhase("done");
         }, 750)
       );
@@ -446,7 +447,7 @@ export function RecordDemo() {
                   )}
                 </div>
                 <div className="mt-2.5 flex items-center gap-2 flex-wrap">
-                  <span className="tag tag-accent">⚡ Typed in {ms} ms</span>
+                  <span className="tag tag-accent">⚡ About 1 s, end to end</span>
                   <span className="tag">{words.length} words in → {output.split(/\s+/).length} out</span>
                   <button
                     onClick={() => pickApp(app)}

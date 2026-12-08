@@ -96,7 +96,7 @@ export async function POST(request: Request) {
         ${actualBehavior || ""},
         ${additionalNotes || ""},
         ${logs || ""},
-        ${customModel || "whisper-large-v3-turbo"}
+        ${customModel || "gemini-3.5-transcribe-live"}
       );
     `;
 

@@ -9,7 +9,7 @@ const DEMO_YOUTUBE_ID = "JMUou0KCJAM";
 
 const STEPS = [
   { title: "Press Insert", body: "In any app, any text box. Rusper remembers which window you were in." },
-  { title: "Just talk", body: "200+ words a minute, pauses and all. Audio streams straight to Groq over HTTPS." },
+  { title: "Just talk", body: "200+ words a minute, pauses and all. Audio streams live to Google Gemini as you speak." },
   { title: "It lands", body: "Tidied for the app you're in — code, shell, email, chat — right at your cursor." },
 ];
 

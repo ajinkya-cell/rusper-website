@@ -40,11 +40,11 @@ export default function ReadPage() {
           </p>
 
           <p>
-            I believed the entire concept could—and should—be completely free. With OpenAI&apos;s open-weights Whisper Large v3 Turbo and Groq&apos;s high-speed LPUs running inference at ~216x real-time speed, high-speed transcription can run directly on a personal, free API key for zero cost.
+            I believed the entire concept could—and should—be completely free. With Google&apos;s Gemini 3.5 Transcribe streaming your words live as you speak, fast and accurate transcription can run directly on a personal, free API key for zero cost.
           </p>
 
           <p>
-            As a lone engineer, I spent the last month building Rusper from scratch. I built it natively in Rust using Tauri v2 so it would consume only ~25 MB of RAM, deliver sub-300ms end-to-end latency, preserve your active window focus, and inject text cleanly into any Windows application via native Win32 APIs with zero telemetry.
+            As a lone engineer, I spent the last month building Rusper from scratch. I built it natively in Rust using Tauri v2 so it would consume only ~25 MB of RAM, deliver text about 1 second after you stop talking, end to end, preserve your active window focus, and inject text cleanly into any Windows application via native Win32 APIs with zero telemetry.
           </p>
 
           <div className="pt-2 space-y-3">
